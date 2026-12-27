@@ -25,11 +25,10 @@ create_trip         | Dict of trip info                 | New trip with empty ar
 ask_trip_places     | Nothing                           | List of Areas with its place names            | ui.py
 ask_place_names     | Nothing                           | List of place names                           | ui.py
 add_areas           | List of areas with its places     | Trip with added area and places               | trip.py
-find_area           | Trip data, Area name              | Area data or None                             | trip.py
 print_trip          | Trip data                         | None                                          | ui.py
 save_data           | Trip data, Filename               | Status (Boolean)                              | storage.py
 load_data           | Filename                          | Trip data or None                             | storage.py
-show_menu           | Nothing                           | Nothing                                       | ui.py
+show_menu           | Nothing                           | Chosen option                                 | ui.py
 main                | Nothing                           | Nothing                                       | main.py
 
 Approach order:
