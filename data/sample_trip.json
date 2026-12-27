@@ -1,0 +1,70 @@
+{
+    "trip_name": "Trip to Mountains",
+    "est_days": 5,
+    "budget": 12000,
+    "group_size": 3,
+    "starting_place": "Mumbai",
+    "destination": "Uttarakhand",
+    "areas": [
+        {
+            "name": "Madhya Pradesh",
+            "days_spent": 2,
+            "places": [
+                {
+                    "name": "Ujjain",
+                    "experience": "Very beautiful and speritual place",
+                    "rating": 4.2,
+                    "visit_status": "completed",
+                    "place_expenses": 1200,
+                    "travel_expenses": 2500   
+                },
+                {
+                    "name": "Indore",
+                    "experience": null,
+                    "rating": null,
+                    "visit_status": "completed",
+                    "place_expenses": 3200,
+                    "travel_expenses": 1500   
+                },
+                {
+                    "name": "Omkareshwar",
+                    "experience": null,
+                    "rating": null,
+                    "visit_status": "skipped",
+                    "place_expenses": null,
+                    "travel_expenses": null   
+                }
+            ]
+        },
+        {
+            "name": "Uttarakhand",
+            "days_spent": null,
+            "places": [
+                {
+                    "name": "Almora",
+                    "experience": "Very beautiful and amazing views of nature.",
+                    "rating": 4.8,
+                    "visit_status": "completed",
+                    "place_expenses": 1890,
+                    "travel_expenses": 2300   
+                },
+                {
+                    "name": "Auli",
+                    "experience": null,
+                    "rating": null,
+                    "visit_status": "completed",
+                    "place_expenses": 500,
+                    "travel_expenses": 1000   
+                },
+                {
+                    "name": "Kedarnath",
+                    "experience": null,
+                    "rating": null,
+                    "visit_status": "pending",
+                    "place_expenses": null,
+                    "travel_expenses": null   
+                }
+            ]
+        }
+    ] 
+}

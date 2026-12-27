@@ -1,0 +1,35 @@
+My idea is to build a trip tracker, 
+
+1. In which we can add the places we want to visit during the trip, so we don't forgot and keep track of them. With basic trip info like name, start and end point. The order of the places is considered the visit order. Without completing or skipping one place we can't go to another. Save and load data after every successful operation.
+2. Categorize multiple areas buy grouping them into areas.
+3. We can add days tracking, Like asking for spent days after each area completes. Ask for est. days for the trip and at the end check days spent is more or less then est. days.
+4. We can add expense tracking there, But asking budget at start and asking for the expenses at each place completion. At end we can check is the total is out of budget or less than budget.
+5. We can add our experiences, Like adding experience desc and rating for each place. Later we can view the added experience desc and rating of the places.
+6. We can separate the place expenses and travel expenses for batter clarity on expense separation. At summary we can show both total.
+7. We can view trip summary, including all places with or without visit info and expenses totals.
+
+Advanced:
+6. We can add or remove places from the list. Not able to add places before completed or skipped places. Because app follows the place order to decide next place to visit.
+7. We can update trip info like trip name, budget, est days, start and est point.
+8. We can calculate the per head charges, At start ask group size and at the end we can devide travelling expenses by the group size. To get the per head travelling expense of the trip.
+
+Rules:
+- Completed places can't be removed.
+- After only completing or skipping one place, we can go on next one.
+- Area needs to have at least one place, to exists in trip. On deleting on last place of area, the area will also be deleted.
+- No skipped place can't have expenses, and also experience details
+- An area got completed when its all places either got completed or skipped, any of them.
+- New place can not be added in completed area or with new area. 
+- New place: any position after the last completed or skipped place, in an unfinished area.
+- New area: any position after the last area that has started. If no area has started then user can add anywhere after or before area.
+
+Version     |   Features                                        |   Done when                 
+----------------------------------------------------------------------------------------------
+1           |   Create trip, areas, places, view, save/load     |   You can close it, reopen it and see the trip
+2           |   Next place, complete/skip, undo                 |   You can finish a whole trip
+3           |   Expenses, days, rating, summary                 |   Totals match your hand calculation
+4           |   Add/remove places, edit trip info, split        |   The order rule never breaks
+
+Name ideas:
+- Along the Way -- Because the journey is the story.
+- Trip Diary -- Plan it, track it, remember it.

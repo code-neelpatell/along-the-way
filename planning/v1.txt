@@ -1,0 +1,40 @@
+Features:
+---------------------
+- Create new trip
+- Add areas and places
+- View the trip details
+- Save trip data in file
+- Load data from file into program
+
+Rules:
+------
+- A trip needs atleast one area to exist
+- Every area needs atleast one place in it to exist
+- Every area needs to have a unique name. Names are not case-sensitive, Like Goa = goa
+- The areas & places will be visited in order only. First come, First go.
+
+Functions:
+----------
+Function	        | Takes                             | Returns                                       | File
+
+ask_valid_int       | Input prompt                      | Int                                           | ui.py
+ask_valid_float     | Input prompt                      | Float                                         | ui.py
+ask_valid_str       | Input prompt                      | Cleaned string                                | ui.py
+ask_trip_info       | Nothing                           | Dict of trip info                             | ui.py
+create_trip         | Dict of trip info                 | New trip with empty areas                     | trip.py
+ask_trip_places     | Nothing                           | List of Areas with its place names            | ui.py
+ask_place_names     | Nothing                           | List of place names                           | ui.py
+add_areas           | List of areas with its places     | Trip with added area and places               | trip.py
+find_area           | Trip data, Area name              | Area data or None                             | trip.py
+print_trip          | Trip data                         | None                                          | ui.py
+save_data           | Trip data, Filename               | Status (Boolean)                              | storage.py
+load_data           | Filename                          | Trip data or None                             | storage.py
+show_menu           | Nothing                           | Nothing                                       | ui.py
+main                | Nothing                           | Nothing                                       | main.py
+
+Approach order:
+---------------
+1. load_data and save_data, tested with sample_trip.json
+2. print_trip
+3. The create and add functions
+4. The menu
