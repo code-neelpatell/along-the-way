@@ -35,3 +35,13 @@ def find_next_place(trip):
                 return (area, place)
 
     return (None, None)
+
+def set_visit_status(trip, new_status):
+    """Updates the next visiting place status and return True, or False"""
+    area, place = find_next_place(trip)
+    if area is None:
+        return False
+    place['visit_status'] = new_status
+    trip['can_undo'] = True
+
+    return True

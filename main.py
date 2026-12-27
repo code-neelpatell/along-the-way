@@ -31,7 +31,9 @@ def main():
             areas = ui.ask_trip_places()
             trip.add_areas(trip_data, areas)
 
-            if not storage.save_data(trip_data, FILENAME):
+            if storage.save_data(trip_data, FILENAME):
+                print("✅ Your trip has been created.")
+            else:
                 print("Could not save your trip.")
         elif selection == 2:
             # Prints trip
@@ -40,6 +42,24 @@ def main():
                 continue
 
             ui.print_trip(trip_data)
+        elif selection == 3:
+            # Shows next place, updates status
+            if not trip_data:
+                print("No trip created yet.")
+                continue
+
+            area, place = trip.find_next_place(trip_data)
+            if area is None:
+                print("The trip has completed.")
+                continue
+
+            new_status = ui.ask_place_action(area, place)
+            if new_status is not None:
+                if trip.set_visit_status(trip_data, new_status):
+                    if storage.save_data(trip_data, FILENAME):
+                        print(f"✅ {place['name']} marked as {new_status}.")
+                    else:
+                        print("Could not save the update.")
         else:
             # Exits app
             print("Thank you for visiting us.")

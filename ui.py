@@ -1,3 +1,62 @@
+def print_header(text, level="section"):
+    """Prints text with decorative line around"""
+    if level == "main":
+        print("=" * len(text))
+        print(text)
+        print("=" * len(text))
+    else:
+        print(text)
+        print("-" * len(text))
+
+def ask_valid_int(prompt):
+    """Loop until gets positive integer, then return the value"""
+    while True:
+        try:
+            val = int(input(prompt))
+        except ValueError:
+            print("Please enter a number.")
+            continue
+        if val > 0:
+            return val
+        print("Please enter a number greater than 0.")
+
+def ask_valid_float(prompt):
+    """Loop until gets positive decimal, then return the value"""
+    while True:
+        try:
+            val = float(input(prompt))
+        except ValueError:
+            print("Please enter a number.")
+            continue
+        if val > 0:
+            return val
+        print("Please enter a number greater than 0.")
+
+def ask_valid_str(prompt):
+    """Loop until gets non-empty text, then return the value"""
+    while True:
+        val = input(prompt).strip()
+        if not val:
+            print("Value can not be empty.")
+            continue
+        return val
+
+def show_menu():
+    """Shows app's main menu and return selection position"""
+    OPTIONS = ["Create trip", "View trip", "Next place", "Exit"]
+
+    heading = "Menu".center(25, " ")
+    print_header(heading, "main")
+    for position, title in enumerate(OPTIONS, start=1):
+        print(f"{position}. {title}")
+    print()
+    
+    while True:
+        selection = ask_valid_int("Select: ")
+        if selection <= len(OPTIONS):
+            return selection
+        print("Please select a valid option.")
+
 def ask_trip_info():
     """Gets info of the trip, then return it in dictionary"""
     print("Let's create your trip.")
@@ -86,61 +145,20 @@ def print_place(place):
     if experience: print(f"{'':<3}✨ {experience}")
     if status == "completed": print(f"{'':<3}💵 {place_expenses:,} | 🚕 {travel_expenses:,}")
 
-def show_menu():
-    """Shows app's main menu and return selection position"""
-    OPTIONS = ["Create trip", "View trip", "Exit"]
-
-    heading = "Menu".center(25, " ")
-    print_header(heading, "main")
-    for position, title in enumerate(OPTIONS, start=1):
-        print(f"{position}. {title}")
+def ask_place_action(area, place):
+    """Prints the next visiting place and gets its visit status, Return status or None"""
+    print(f"Next place to visit: '{place['name']}' in {area['name']}")
     print()
-    
+
+    OPTIONS = ["completed", "skipped", "back"]
+    print_header("Update status as:")
+    for position, title in enumerate(OPTIONS, start=1):
+        print(f"{position}. {title.title()}")
+    print()
+
     while True:
         selection = ask_valid_int("Select: ")
         if selection <= len(OPTIONS):
-            return selection
+            choice = OPTIONS[selection-1]
+            return None if choice == "back" else choice
         print("Please select a valid option.")
-
-def print_header(text, level="section"):
-    """Prints text with decorative line around"""
-    if level == "main":
-        print("=" * len(text))
-        print(text)
-        print("=" * len(text))
-    else:
-        print(text)
-        print("-" * len(text))
-
-def ask_valid_int(prompt):
-    """Loop until gets positive integer, then return the value"""
-    while True:
-        try:
-            val = int(input(prompt))
-        except ValueError:
-            print("Please enter a number.")
-            continue
-        if val > 0:
-            return val
-        print("Please enter a number greater than 0.")
-
-def ask_valid_float(prompt):
-    """Loop until gets positive decimal, then return the value"""
-    while True:
-        try:
-            val = float(input(prompt))
-        except ValueError:
-            print("Please enter a number.")
-            continue
-        if val > 0:
-            return val
-        print("Please enter a number greater than 0.")
-
-def ask_valid_str(prompt):
-    """Loop until gets non-empty text, then return the value"""
-    while True:
-        val = input(prompt).strip()
-        if not val:
-            print("Value can not be empty.")
-            continue
-        return val

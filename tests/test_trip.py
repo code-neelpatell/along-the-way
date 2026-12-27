@@ -1,5 +1,4 @@
 import trip
-import copy
 
 def test_each_area_keeps_its_own_places():
     # Prepare
@@ -69,3 +68,28 @@ def test_finding_from_all_visited():
 
     assert area is None
     assert place is None
+
+def test_mark_next_place_as_completed():
+    trip_data = make_trip(["completed", "completed"], ["skipped", "pending"])
+    trip.set_visit_status(trip_data, "completed")
+    updated_place = trip_data['areas'][1]['places'][1]
+
+    assert updated_place['visit_status'] == "completed"
+
+def test_mark_next_place_as_skipped():
+    trip_data = make_trip(["completed", "completed"], ["skipped", "pending"])
+    trip.set_visit_status(trip_data, "skipped")
+    updated_place = trip_data['areas'][1]['places'][1]
+
+    assert updated_place['visit_status'] == "skipped"
+
+def test_set_status_when_all_visited():
+    trip_data = make_trip(["completed", "completed"], ["completed"])
+    assert trip.set_visit_status(trip_data, "completed") is False
+
+def test_can_undo_after_update_next_place_status():
+    trip_data = make_trip(["completed", "completed"], ["skipped", "pending"])
+    trip.set_visit_status(trip_data, "completed")
+
+    assert trip_data['can_undo'] is True
+
