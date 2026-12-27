@@ -1,6 +1,6 @@
 def create_trip(info):
     """Creates a trip with shared data"""
-    return {**info, "areas": []}
+    return {**info, "can_undo": False, "areas": []}
 
 def add_areas(trip, areas_list):
     """Adds areas info in the trip"""
@@ -26,3 +26,12 @@ def new_place(name):
         "place_expenses": None,
         "travel_expenses": None
     }
+
+def find_next_place(trip):
+    """Return (area, place) for the next pending place, or (None, None)."""
+    for area in trip['areas']:
+        for place in area['places']:
+            if place['visit_status'] == "pending":
+                return (area, place)
+
+    return (None, None)
