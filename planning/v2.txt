@@ -1,0 +1,32 @@
+Features:
+---------
+- Show next place to visit
+- Update next place's visit status
+- Undo last place's visit status (Till one level only)
+
+Rules:
+------
+- Next place will be the first pending one
+- User can only choose next place to update: complete, skip or back
+- Only last place(completed or skipped) can be undo. Can't undo its previous place.
+- When every place is done: undo, view and exit are possible only. 
+- Menu new options: Next place, Undo last place
+
+Functions:
+----------
+Function	        | Takes                                         | Returns                                       | File
+
+find_next_place     | Trip                                          | Place with area or None                                 | trip.py
+set_visit_status    | Trip, New status                              | True / False                                  | trip.py
+undo_last_place     | Trip                                          | True / False                                  | trip.py
+ask_place_action    | Next place with area                          | "completed", "skipped" or None for back       | ui.py
+main (update)       | Nothing                                       | Chosen option                                 | main.py
+
+
+Approach order:
+---------------
+1. Find next place to visit
+2. Ask place action
+3. Set next place status
+4. Undo last place status
+5. Add new options in menu
