@@ -43,7 +43,7 @@ def ask_valid_str(prompt):
 
 def show_menu():
     """Shows app's main menu and return selection position"""
-    OPTIONS = ["Create trip", "View trip", "Next place", "Exit"]
+    OPTIONS = ["Create trip", "View trip", "Next place", "Undo last place", "Exit"]
 
     heading = "Menu".center(25, " ")
     print_header(heading, "main")
@@ -162,3 +162,19 @@ def ask_place_action(area, place):
             choice = OPTIONS[selection-1]
             return None if choice == "back" else choice
         print("Please select a valid option.")
+
+def ask_undo_confirm(area, place):
+    """Prints last visited place with its status and gets confirmation to undo, Return True or False"""
+    print(f"Last visited place: '{place['name']}' in {area['name']}")
+    print(f"Visit status: {place['visit_status'].title()}")
+    print()
+
+    while True:
+        choice = ask_valid_str("Want to undo last place?(y/n) ").lower()
+        if choice == "y":
+            return True
+        elif choice == "n":
+            return False
+        print("Please enter a valid choice.")
+    
+    

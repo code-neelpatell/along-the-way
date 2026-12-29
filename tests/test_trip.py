@@ -93,3 +93,45 @@ def test_can_undo_after_update_next_place_status():
 
     assert trip_data['can_undo'] is True
 
+def test_undo_last_completed_place():
+    trip_data = make_trip(["completed", "skipped"], ["completed", "pending"])
+    trip_data['can_undo'] = True
+
+    assert trip.undo_last_place(trip_data)
+    assert trip_data['areas'][1]['places'][0]['visit_status'] == "pending"
+
+def test_undo_last_skipped_place():
+    trip_data = make_trip(["completed", "skipped"], ["skipped", "pending"])
+    trip_data['can_undo'] = True
+
+    assert trip.undo_last_place(trip_data)
+    assert trip_data['areas'][1]['places'][0]['visit_status'] == "pending"
+
+def test_undo_last_visited_place_of_earlier_area():
+    trip_data = make_trip(["completed", "skipped"], ["pending"])
+    trip_data['can_undo'] = True
+
+    assert trip.undo_last_place(trip_data)
+    assert trip_data['areas'][0]['places'][1]['visit_status'] == "pending"
+
+def test_all_visited_places():
+    trip_data = make_trip(["completed", "skipped"], ["completed", "completed"])
+    trip_data['can_undo'] = True
+
+    assert trip.undo_last_place(trip_data)
+    assert trip_data['areas'][1]['places'][1]['visit_status'] == "pending"
+
+def test_all_pending_places():
+    trip_data = make_trip(["pending", "pending"], ["pending", "pending"])
+    trip_data['can_undo'] = True
+
+    assert trip.undo_last_place(trip_data) is False
+
+def test_undo_places_twice():
+    trip_data = make_trip(["completed", "skipped"], ["completed", "completed"])
+    trip_data['can_undo'] = True
+
+    assert trip.undo_last_place(trip_data)
+    assert trip_data['areas'][1]['places'][1]['visit_status'] == "pending"
+
+    assert trip.undo_last_place(trip_data) is False

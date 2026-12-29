@@ -45,3 +45,28 @@ def set_visit_status(trip, new_status):
     trip['can_undo'] = True
 
     return True
+
+def find_last_visited_place(trip):
+    """Returns (area, place) of last visited place, or (None, None)"""
+    if trip.get('can_undo', False) is False:
+        return (None, None)
+
+    # Search backwards, First place that isn't pending is the last visited place
+    for area in reversed(trip['areas']):
+        for place in reversed(area['places']):
+            if place['visit_status'] != "pending":
+                return (area, place)
+
+    return (None, None)
+
+def undo_last_place(trip):
+    """Marks last visited place as pending"""
+    area, place = find_last_visited_place(trip)
+
+    if area is None:
+        return False
+    
+    place['visit_status'] = "pending"
+    trip['can_undo'] = False
+    return True
+            

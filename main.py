@@ -57,9 +57,27 @@ def main():
             if new_status is not None:
                 if trip.set_visit_status(trip_data, new_status):
                     if storage.save_data(trip_data, FILENAME):
-                        print(f"✅ {place['name']} marked as {new_status}.")
+                        print(f"✅ {place['name']} marked as {new_status.title()}.")
                     else:
                         print("Could not save the update.")
+        elif selection == 4:
+            # Undoes the last visited place
+            if not trip_data:
+                print("No trip created yet.")
+                continue
+
+            area, place = trip.find_last_visited_place(trip_data)
+            if area is None:
+                print("No place found to undo.")
+                continue
+
+            if ui.ask_undo_confirm(area, place):
+                if trip.undo_last_place(trip_data):
+                    if storage.save_data(trip_data, FILENAME):
+                        print(f"✅ {place['name']} marked as Pending.")
+                    else:
+                        print("Could not save the update.")
+
         else:
             # Exits app
             print("Thank you for visiting us.")
