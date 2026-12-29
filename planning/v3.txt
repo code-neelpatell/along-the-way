@@ -1,0 +1,72 @@
+Features:
+---------
+- Add place and travel expenses to completed places
+- Add optional experience and rating to completed places
+- Add days spent to each finished area
+- Trip summary: totals and comparisions
+
+Rules:
+------
+- Expenses: 0 or more
+- Experience and rating: optional (Enter to skip)
+- Rating: 1 to 5
+- Skipped places will not have expenses, experience or rating
+- An area is finished when it has no pending places
+- Ask days spent (0 or more) when an area finishes
+- If all its places were skipped, days spent = 0
+- Undo resets the place's status and details, and its area's days spent
+- Summary is available only when the trip is completed. It also shows automatically at that moment
+
+Functions:
+----------
+ui.py
+    ask_place_details() -> dict of expenses, experience, rating
+    ask_days_spent(area) -> int
+    print_summary(trip, summary) -> None
+trip.py
+    set_visit_status(trip, status, details=None) -> True/False
+    is_area_finished(area) -> True/False
+    set_area_days_spent(area, days) -> None
+    undo_last_place(trip) -> True/False (update)
+    create_summary(trip) - > dict
+
+Input changes:
+--------------
+- Number functions accepts a minimum value
+- For experience, Use input().strip() and save None if it's empty
+- For rating, loop until it's empty or between 1 and 5
+
+Summary:
+--------
+- Total place, total travel, total expenses and per head expense [feature in progress]
+- Travel expenses per head
+- Total spent vs budget
+- Actual vs estimated days
+
+FLOW AFTER NEXT PLACE:
+ask status -> ask details (if completed) -> update place -> ask days (if area finished) -> save once
+
+Edge cases:
+-----------
+- All places in area or trip  skipped
+- Zero expenses for place
+- No experience or rating
+- Over or under budget
+- Undo after an area or trip finishes
+- Old saved filed
+
+Test scenarios: (given -> expected)
+-----------------------------------
+- Complete with details -> details saved
+- Skip -> details stay empty
+- One place pending -> area not finished
+- All completed or skipped -> area finished
+- Undo -> details and days cleared
+- Mixed expenses -> correct totals per head
+- Skipped places (None expenses) -> expenses counted as 0
+
+Build order:
+------------
+1. Place details and undo
+2. Days spent
+3. Summary
