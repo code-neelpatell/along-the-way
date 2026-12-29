@@ -71,20 +71,6 @@ def test_finding_from_all_visited():
     assert area is None
     assert place is None
 
-def test_mark_next_place_as_completed():
-    trip_data = make_trip(["completed", "completed"], ["skipped", "pending"])
-    trip.set_visit_status(trip_data, "completed")
-    updated_place = trip_data['areas'][1]['places'][1]
-
-    assert updated_place['visit_status'] == "completed"
-
-def test_mark_next_place_as_skipped():
-    trip_data = make_trip(["completed", "completed"], ["skipped", "pending"])
-    trip.set_visit_status(trip_data, "skipped")
-    updated_place = trip_data['areas'][1]['places'][1]
-
-    assert updated_place['visit_status'] == "skipped"
-
 def test_set_status_when_all_visited():
     trip_data = make_trip(["completed", "completed"], ["completed"])
     assert trip.set_visit_status(trip_data, "completed") is False
@@ -138,7 +124,7 @@ def test_undo_places_twice():
 
     assert trip.undo_last_place(trip_data) is False
 
-def test_mark_next_place_as_completed_with_details():
+def test_mark_next_place_as_completed():
     trip_data = make_trip(["completed", "pending"])
     place_details = {
         "experience": None,
@@ -152,7 +138,7 @@ def test_mark_next_place_as_completed_with_details():
 
     assert updated_place == place_details
     
-def test_mark_next_place_as_skipped_with_details():
+def test_mark_next_place_as_skipped():
     trip_data = make_trip(["completed", "pending"])
     place_details = {
         "experience": None,
@@ -163,7 +149,6 @@ def test_mark_next_place_as_skipped_with_details():
     trip.set_visit_status(trip_data, "skipped")
     place_details.update({"name": "Place 2", "visit_status": "skipped"})
     updated_place = trip_data['areas'][0]['places'][1]
-    print(updated_place, trip_data)
 
     assert updated_place == place_details
 
@@ -186,4 +171,17 @@ def test_undo_clear_details_and_days():
     assert trip_data['areas'][0]['days_spent'] is None
     assert updated_place == expected_place
     
-    
+def test_area_finished_when_one_place_pending():
+    trip_data = make_trip(["completed", "pending"])
+
+    assert trip.is_area_finished(trip_data['areas'][0]) is False
+
+def test_area_finished_when_all_places_completed():
+    trip_data = make_trip(["completed", "completed"])
+
+    assert trip.is_area_finished(trip_data['areas'][0]) is True
+
+def test_area_finished_when_all_places_skipped():
+    trip_data = make_trip(["skipped", "skipped"])
+
+    assert trip.is_area_skipped(trip_data['areas'][0]) is True

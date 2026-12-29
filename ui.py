@@ -126,7 +126,7 @@ def print_trip(trip):
     print_header("Areas to Visit")
     for count, area in enumerate(trip['areas'], start=1):
         days_spent = area['days_spent']
-        print(f"{count}. {area['name']}", f"({days_spent} {'day' if days_spent == 1 else 'days'})" if days_spent else "")
+        print(f"{count}. {area['name']}", f"({days_spent} {'day' if days_spent == 1 else 'days'})" if days_spent is not None else "")
         print()
         for place in area['places']:
             print_place(place)
@@ -207,3 +207,9 @@ def ask_place_details():
         "rating": rating
     }
 
+def ask_days_spent(area):
+    """Asks the total days spent in the given area, Returns count"""
+    print()
+    days_spent = ask_valid_int(f"How many days did you spend in '{area['name']}'? ", min_value=0)
+    
+    return days_spent

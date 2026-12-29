@@ -63,7 +63,6 @@ Test scenarios: (given -> expected)
 - All completed or skipped -> area finished
 - Undo -> details and days cleared
 - Mixed expenses -> correct totals per head
-- Skipped places (None expenses) -> expenses counted as 0
 
 Build order:
 ------------
@@ -74,9 +73,9 @@ Build order:
 1.4 undo_last_place() ✅
 
 2. Days spent
-2.1 is_area_finished()
-2.2 ask_days_spent()
-2.3 set_area_days_spent()
-2.4 save_data()
+2.1 is_area_finished() ✅
+2.2 ask_days_spent() ✅
+2.3 set_area_days_spent() ✅
+2.4 save_data() ✅
 
 3. Summary

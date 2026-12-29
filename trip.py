@@ -78,3 +78,16 @@ def undo_last_place(trip):
     place['visit_status'] = "pending"
     place['place_expense'] = place['travel_expense'] = place['experience'] = place['rating'] = None 
     return True
+
+def is_area_finished(area):
+    """Checks the area's all places are finished, Returns True/False"""
+    return all(place['visit_status'] != 'pending' for place in area['places'])
+
+def is_area_skipped(area):
+    """Checks the finished area's all places are skipped, Returns True/False"""
+    return all(place['visit_status'] == "skipped" for place in area['places'])
+
+def set_area_days_spent(area, days):
+    """Sets days spent on visiting the area, Returns None"""
+    area['days_spent'] = days
+

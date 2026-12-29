@@ -62,6 +62,16 @@ def main():
                     place_details = None
                 # Updates details in place
                 if trip.set_visit_status(trip_data, new_status, place_details):
+                    # Asks for days spent on area (to completed area only)
+                    if trip.is_area_finished(area):
+                        # Checks if areas's all places were skipped
+                        if trip.is_area_skipped(area):
+                            days_spent = 0
+                        else:
+                            days_spent = ui.ask_days_spent(area)
+                        # Adds days spent on area
+                        trip.set_area_days_spent(area, days_spent)
+                    # Saves data in file 
                     if storage.save_data(trip_data, FILENAME):
                         print(f"✅ {place['name']} marked as {new_status.title()}.")
                     else:
