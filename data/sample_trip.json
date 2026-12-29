@@ -15,24 +15,24 @@
                     "experience": "Very beautiful and speritual place",
                     "rating": 4.2,
                     "visit_status": "completed",
-                    "place_expenses": 1200,
-                    "travel_expenses": 2500   
+                    "place_expense": 1200,
+                    "travel_expense": 2500   
                 },
                 {
                     "name": "Indore",
                     "experience": null,
                     "rating": null,
                     "visit_status": "completed",
-                    "place_expenses": 3200,
-                    "travel_expenses": 1500   
+                    "place_expense": 3200,
+                    "travel_expense": 1500   
                 },
                 {
                     "name": "Omkareshwar",
                     "experience": null,
                     "rating": null,
                     "visit_status": "skipped",
-                    "place_expenses": null,
-                    "travel_expenses": null   
+                    "place_expense": null,
+                    "travel_expense": null   
                 }
             ]
         },
@@ -45,24 +45,24 @@
                     "experience": "Very beautiful and amazing views of nature.",
                     "rating": 4.8,
                     "visit_status": "completed",
-                    "place_expenses": 1890,
-                    "travel_expenses": 2300   
+                    "place_expense": 1890,
+                    "travel_expense": 2300   
                 },
                 {
                     "name": "Auli",
                     "experience": null,
                     "rating": null,
                     "visit_status": "completed",
-                    "place_expenses": 500,
-                    "travel_expenses": 1000   
+                    "place_expense": 500,
+                    "travel_expense": 1000   
                 },
                 {
                     "name": "Kedarnath",
                     "experience": null,
                     "rating": null,
                     "visit_status": "pending",
-                    "place_expenses": null,
-                    "travel_expenses": null   
+                    "place_expense": null,
+                    "travel_expense": null   
                 }
             ]
         }

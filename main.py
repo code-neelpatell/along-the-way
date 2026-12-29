@@ -55,7 +55,13 @@ def main():
 
             new_status = ui.ask_place_action(area, place)
             if new_status is not None:
-                if trip.set_visit_status(trip_data, new_status):
+                # Ask for completed place details
+                if new_status == "completed":
+                    place_details = ui.ask_place_details()
+                else:
+                    place_details = None
+                # Updates details in place
+                if trip.set_visit_status(trip_data, new_status, place_details):
                     if storage.save_data(trip_data, FILENAME):
                         print(f"✅ {place['name']} marked as {new_status.title()}.")
                     else:

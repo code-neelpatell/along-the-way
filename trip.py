@@ -23,8 +23,8 @@ def new_place(name):
         "visit_status": "pending",
         "experience": None,
         "rating": None,
-        "place_expenses": None,
-        "travel_expenses": None
+        "place_expense": None,
+        "travel_expense": None
     }
 
 def find_next_place(trip):
@@ -36,13 +36,20 @@ def find_next_place(trip):
 
     return (None, None)
 
-def set_visit_status(trip, new_status):
+def set_visit_status(trip, new_status, details=None):
     """Updates the next visiting place status and return True, or False"""
     area, place = find_next_place(trip)
     if area is None:
         return False
+    
     place['visit_status'] = new_status
     trip['can_undo'] = True
+
+    if details is not None:
+        place['place_expense'] = details['place_expense']
+        place['travel_expense'] = details['travel_expense']
+        place['experience'] = details['experience']
+        place['rating'] = details['rating']
 
     return True
 
@@ -66,7 +73,8 @@ def undo_last_place(trip):
     if area is None:
         return False
     
-    place['visit_status'] = "pending"
     trip['can_undo'] = False
+    area['days_spent'] = None
+    place['visit_status'] = "pending"
+    place['place_expense'] = place['travel_expense'] = place['experience'] = place['rating'] = None 
     return True
-            

@@ -8,19 +8,19 @@ def print_header(text, level="section"):
         print(text)
         print("-" * len(text))
 
-def ask_valid_int(prompt):
+def ask_valid_int(prompt, min_value=1):
     """Loop until gets positive integer, then return the value"""
     while True:
         try:
             val = int(input(prompt))
         except ValueError:
-            print("Please enter a number.")
+            print("Please enter a whole number.")
             continue
-        if val > 0:
+        if val >= min_value:
             return val
-        print("Please enter a number greater than 0.")
+        print(f"Please enter", f"{min_value} or a greater number." if min_value != 0 else "0 or a positive number.")
 
-def ask_valid_float(prompt):
+def ask_valid_float(prompt, min_value=1):
     """Loop until gets positive decimal, then return the value"""
     while True:
         try:
@@ -28,9 +28,9 @@ def ask_valid_float(prompt):
         except ValueError:
             print("Please enter a number.")
             continue
-        if val > 0:
+        if val >= min_value:
             return val
-        print("Please enter a number greater than 0.")
+        print(f"Please enter", f"{min_value} or a greater number." if min_value != 0 else "0 or a positive number.")
 
 def ask_valid_str(prompt):
     """Loop until gets non-empty text, then return the value"""
@@ -138,12 +138,12 @@ def print_place(place):
     status = place['visit_status']
     experience = place['experience']
     rating = place['rating']
-    place_expenses = place['place_expenses'] or 0
-    travel_expenses = place['travel_expenses'] or 0
+    place_expense = place['place_expense'] or 0
+    travel_expense = place['travel_expense'] or 0
 
     print(f"-- {SYMBOLS[status]} {place['name']}", f" | ⭐ {rating}" if rating else "")
     if experience: print(f"{'':<3}✨ {experience}")
-    if status == "completed": print(f"{'':<3}💵 {place_expenses:,} | 🚕 {travel_expenses:,}")
+    if status == "completed": print(f"{'':<3}💵 {place_expense:,} | 🚕 {travel_expense:,}")
 
 def ask_place_action(area, place):
     """Prints the next visiting place and gets its visit status, Return status or None"""
@@ -177,4 +177,33 @@ def ask_undo_confirm(area, place):
             return False
         print("Please enter a valid choice.")
     
-    
+def ask_place_details():
+    """Asks details of completed place, Returns dict"""
+    print("Let's save your experience.")
+    print()
+
+    travel_expense = ask_valid_float("- How much you spent for travelling around the place? ", min_value=0)
+    place_expense = ask_valid_float("- How much you spent for exploring the place? ", min_value=0)
+    experience = input("- Want to share your review for the place?(Enter to skip) ").strip() or None
+    rating = None
+    max_rating_value = 5
+    while True:
+        val = input(f"- Want to rate the place?(Out of {max_rating_value}) ")
+        if not val:
+            break
+        try:
+            val = float(val)
+            if val >= 1 and val <= max_rating_value:
+                rating = val
+                break
+            print(f"Please rate between 1 - {max_rating_value}.")
+        except ValueError:
+            print("Please enter a number.")
+
+    return {
+        "place_expense": place_expense,
+        "travel_expense": travel_expense,
+        "experience": experience,
+        "rating": rating
+    }
+

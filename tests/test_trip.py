@@ -35,7 +35,9 @@ def make_trip(*areas):
     for area_count, area in enumerate(areas, start=1):
         places = []
         for status in area:
-            places.append({"name": f"Place {place_count}", "visit_status": status})
+            place_details = trip.new_place(f"Place {place_count}")
+            place_details['visit_status'] = status
+            places.append(place_details)
             place_count += 1
         trip_data['areas'].append({"name": f"Area {area_count}", "places": places})
 
@@ -135,3 +137,53 @@ def test_undo_places_twice():
     assert trip_data['areas'][1]['places'][1]['visit_status'] == "pending"
 
     assert trip.undo_last_place(trip_data) is False
+
+def test_mark_next_place_as_completed_with_details():
+    trip_data = make_trip(["completed", "pending"])
+    place_details = {
+        "experience": None,
+        "rating": 4.5,
+        "place_expense": 0,
+        "travel_expense": 500
+    }
+    trip.set_visit_status(trip_data, "completed", place_details)
+    place_details.update({"name": "Place 2", "visit_status": "completed"})
+    updated_place =trip_data['areas'][0]['places'][1]
+
+    assert updated_place == place_details
+    
+def test_mark_next_place_as_skipped_with_details():
+    trip_data = make_trip(["completed", "pending"])
+    place_details = {
+        "experience": None,
+        "rating": None,
+        "place_expense": None,
+        "travel_expense": None
+    }
+    trip.set_visit_status(trip_data, "skipped")
+    place_details.update({"name": "Place 2", "visit_status": "skipped"})
+    updated_place = trip_data['areas'][0]['places'][1]
+    print(updated_place, trip_data)
+
+    assert updated_place == place_details
+
+def test_undo_clear_details_and_days():
+    trip_data = make_trip(["completed", "skipped"], ["pending"])
+    trip_data['can_undo'] = True
+    trip_data['areas'][0]['days_spent'] = 2
+
+    trip.undo_last_place(trip_data)
+    updated_place = trip_data['areas'][0]['places'][1]
+    expected_place = {
+        "name": "Place 2", 
+        "visit_status": "pending",
+        "experience": None,
+        "rating": None,
+        "place_expense": None,
+        "travel_expense": None
+    }
+
+    assert trip_data['areas'][0]['days_spent'] is None
+    assert updated_place == expected_place
+    
+    
