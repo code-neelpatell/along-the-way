@@ -91,3 +91,34 @@ def set_area_days_spent(area, days):
     """Sets days spent on visiting the area, Returns None"""
     area['days_spent'] = days
 
+def create_summary(trip):
+    """Calculates totals, Returns dict"""
+    status_count = {"completed": 0, "skipped": 0}
+    expense_total = {"place": 0, "travel": 0}
+    actual_days = total_expense = 0
+
+    for area in trip['areas']:
+        # Counts actual days
+        actual_days += area['days_spent']
+        for place in area['places']:
+            visit_status = place['visit_status']
+            # Adds visit status count
+            status_count[visit_status] = status_count.get(visit_status, 0) + 1
+            # Calculates expenses total
+            if visit_status == "completed":
+                expense_total['place'] = expense_total.get('place', 0) + place['place_expense']
+                expense_total['travel'] = expense_total.get('travel', 0) + place['travel_expense']
+
+    total_expense = expense_total['place'] + expense_total['travel']
+    per_head_expense = total_expense / trip['group_size']
+
+    return {
+        "completed": status_count['completed'],
+        "skipped": status_count['skipped'],
+        "actual_days": actual_days,
+        "place_total": expense_total['place'],
+        "travel_total": expense_total['travel'],
+        "total_expense": total_expense,
+        "per_head_expense": per_head_expense
+    }
+    

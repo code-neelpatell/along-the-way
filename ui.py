@@ -213,3 +213,42 @@ def ask_days_spent(area):
     days_spent = ask_valid_int(f"How many days did you spend in '{area['name']}'? ", min_value=0)
     
     return days_spent
+
+def print_summary(trip, summary):
+    """Prints the trip summary, Returns None"""
+    print("🎉 Trip completed!")
+    print()
+
+    heading = "Trip Summary".center(25, " ")
+    print_header(heading, "main")
+    print(f"{trip['starting_place']} -> {trip['destination']}")
+    print()
+
+    print(f"{'Places visited':<17}: {summary['completed']}")
+    print(f"{'Places skipped':<17}: {summary['skipped']}")
+
+    difference = summary['actual_days'] - trip['est_days']
+    if difference > 0:
+        note = f"{difference} {'day' if difference == 1 else 'days'} more than planned"
+    elif difference < 0:
+        note = f"{abs(difference)} {'day' if abs(difference) == 1 else 'days'} less than planned"
+    else:
+        note = "as planned"
+    print(f"{'Days':<17}: {summary['actual_days']} ({note})")
+    print()
+
+    print(f"{'Budget':<17}: {trip['budget']:,.0f}")
+    print(f"{'Spent on places':<17}: {summary['place_total']:,.0f}")
+    print(f"{'Spent on travel':<17}: {summary['travel_total']:,.0f}")
+    print(f"{'Total spent':<17}: {summary['total_expense']:,.0f}")
+
+    difference = summary['total_expense'] - trip['budget']
+    if difference > 0:
+        print(f"{'Over budget by':<17}: {difference:,.0f}")
+    elif difference < 0:
+        print(f"{'Under budget by':<17}: {abs(difference):,.0f}")
+    else:
+        print("Right on budget 🎯")
+    print()
+
+    print(f"{'Each person pays':<17}: {summary['per_head_expense']:,.0f}")

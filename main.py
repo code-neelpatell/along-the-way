@@ -49,8 +49,10 @@ def main():
                 continue
 
             area, place = trip.find_next_place(trip_data)
+            # Checks if trip is completed
             if area is None:
-                print("The trip has completed.")
+                summary = trip.create_summary(trip_data)
+                ui.print_summary(trip_data, summary)
                 continue
 
             new_status = ui.ask_place_action(area, place)
@@ -74,6 +76,9 @@ def main():
                     # Saves data in file 
                     if storage.save_data(trip_data, FILENAME):
                         print(f"✅ {place['name']} marked as {new_status.title()}.")
+                        # Checks if the trip is completed
+                        if trip.find_next_place(trip_data) == (None, None):
+                            ui.print_summary(trip_data, trip.create_summary(trip_data))
                     else:
                         print("Could not save the update.")
         elif selection == 4:
